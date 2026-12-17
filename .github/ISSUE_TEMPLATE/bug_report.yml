@@ -1,0 +1,96 @@
+name: Bug report
+description: Report a bug or compatibility issue with expose-mcp
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please avoid attaching private personal photos or full local directory paths that contain sensitive details.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux
+        - Windows
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP client
+      options:
+        - Claude Desktop (.mcpb)
+        - Claude Code (npx)
+        - Other MCP client
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: expose-mcp and Node.js versions
+      placeholder: "e.g. expose-mcp 0.2.0, Node 24.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: camera
+    attributes:
+      label: Camera model (if relevant)
+      placeholder: "e.g. Sony A7C II, Canon EOS R5, Fujifilm X-T5, iPhone 15 Pro"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: File format (if relevant)
+      options:
+        - Not file-format specific
+        - Sony RAW (.arw)
+        - Canon RAW (.cr2 / .cr3)
+        - Nikon RAW (.nef)
+        - Fujifilm RAW (.raf)
+        - OM System / Olympus RAW (.orf)
+        - Panasonic RAW (.rw2)
+        - DNG (.dng)
+        - JPEG (.jpg / .jpeg)
+        - HEIC / HEIF (.heic / .heif)
+        - Video (.mp4 / .mov)
+        - XMP sidecar (.xmp)
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact tool call, prompt, or CLI flags used.
+      placeholder: |
+        1. Configure expose-mcp with ...
+        2. Run tool ...
+        3. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output or error message
+      description: Paste stderr output or tool JSON response (remove personal paths if needed).
+      render: shell
+    validations:
+      required: false

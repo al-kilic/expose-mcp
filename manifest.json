@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "expose-mcp",
+  "display_name": "exposé Photo Library (Free)",
+  "version": "0.2.0",
+  "description": "Search, view, and cull your local RAW and JPEG photo library with Claude. Offline, on-device Apple Vision content search, read-only on originals.",
+  "long_description": "Indexes one local or external SSD photo folder so Claude can summarize your library, search by visual content (Apple Vision on macOS), trip, date, camera, lens, and rating, inspect small thumbnails, render labeled 3x3 contact sheets, and optionally write Lightroom-compatible XMP ratings and picks. Original photo and video files are never modified, moved, renamed, or deleted.",
+  "author": {
+    "name": "Alan Kilic"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/al-kilic/expose-mcp"
+  },
+  "homepage": "https://github.com/al-kilic/expose-mcp",
+  "license": "MIT",
+  "icon": "icon.png",
+  "compatibility": {
+    "platforms": ["darwin"],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "EXPOSE_LIBRARY_FOLDERS": "${user_config.library_folders}",
+        "EXPOSE_ALLOW_CHANGES": "${user_config.allow_changes}",
+        "EXPOSE_EDIT_EXISTING_SIDECARS": "${user_config.edit_existing_sidecars}",
+        "EXPOSE_TRIP_GAP_HOURS": "${user_config.trip_gap_hours}"
+      }
+    }
+  },
+  "user_config": {
+    "library_folders": {
+      "type": "directory",
+      "title": "Photo Library Folder",
+      "description": "One folder containing your photos (for example, your external SSD or Pictures folder). Originals are never moved, renamed, or deleted. Multiple folders come with exposé Pro.",
+      "multiple": false,
+      "required": true,
+      "default": "${HOME}/Pictures"
+    },
+    "allow_changes": {
+      "type": "boolean",
+      "title": "Allow ratings, picks, and collections",
+      "description": "Off = Read only (Claude can search and look at photos). On = Can change (Claude can write .xmp rating/pick sidecars for RAWs and manage collections, all undoable).",
+      "required": false,
+      "default": false
+    },
+    "edit_existing_sidecars": {
+      "type": "boolean",
+      "title": "Edit existing Lightroom .xmp sidecars",
+      "description": "Off (default) = only create or update .xmp sidecars created by expose-mcp, leaving existing Lightroom sidecars untouched. On = safely merge ratings and picks into existing sidecars while preserving edits.",
+      "required": false,
+      "default": false
+    },
+    "trip_gap_hours": {
+      "type": "number",
+      "title": "Trip date-gap threshold (hours)",
+      "description": "Used only when your folder is flat or date-sorted; gaps longer than this start a new trip.",
+      "required": false,
+      "default": 36,
+      "min": 6,
+      "max": 720
+    }
+  }
+}

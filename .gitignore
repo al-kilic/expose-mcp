@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-mcpb/
+*.log
+*.tgz
+*.mcpb
+coverage/
+.DS_Store
+.env
+.env.*
