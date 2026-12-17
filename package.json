@@ -55,7 +55,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",
-    "@types/node": "^22.15.0",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "typescript": "^5.8.3",
     "vitest": "^5.1.2"
