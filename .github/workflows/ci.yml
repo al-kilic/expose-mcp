@@ -13,11 +13,18 @@ jobs:
   test:
     name: ${{ matrix.os }} / Node ${{ matrix.node-version }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
-        node-version: [22, 24]
+        include:
+          # macOS runners queue for a long time, so macOS runs once; Linux covers both Node versions.
+          - os: macos-latest
+            node-version: 22
+          - os: ubuntu-latest
+            node-version: 22
+          - os: ubuntu-latest
+            node-version: 24
 
     steps:
       - name: Checkout repository
